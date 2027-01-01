@@ -1,0 +1,10 @@
+Windows quick build
+===================
+1. Install 64-bit JDK 17.
+2. Set JAVA_HOME to the JDK 17 directory.
+3. Open CMD/PowerShell in this folder.
+4. Run: gradlew.bat --version
+5. Run: gradlew.bat build
+6. Check build\libs\ for generated JARs.
+
+The launcher downloads Gradle 8.8 from the Aliyun mirror, verifies its official SHA-256, and falls back to the official Gradle distribution host if needed.

@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+# Cross-platform bootstrap wrapper; the Windows launcher is gradlew.bat.
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+if [ -z "$JAVA_HOME" ] || [ ! -x "$JAVA_HOME/bin/java" ]; then
+  echo '[VoiceChatSubtitle] Set JAVA_HOME to a 64-bit JDK 17 installation.' >&2
+  exit 1
+fi
+JAVA_VERSION=$("$JAVA_HOME/bin/java" -version 2>&1 | sed -n '1s/.*version "\\([0-9]*\\).*/\\1/p')
+if [ "$JAVA_VERSION" != "17" ]; then
+  echo "[VoiceChatSubtitle] Java 17 is required; detected: $JAVA_VERSION" >&2
+  exit 1
+fi
+CACHE="$HOME/.gradle/wrapper/dists/gradle-8.8-bin/voicechat-subtitle"
+GRADLE="$CACHE/gradle-8.8/bin/gradle"
+if [ ! -x "$GRADLE" ]; then
+  echo '[VoiceChatSubtitle] On Linux/macOS, run tools/bootstrap-gradle.ps1 on Windows or install Gradle 8.8 manually.' >&2
+  exit 1
+fi
+exec "$GRADLE" "$@"
